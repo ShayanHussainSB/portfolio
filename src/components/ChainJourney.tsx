@@ -39,7 +39,8 @@ export function ChainJourney({ ctaHref }: { ctaHref: string }) {
     return () => io.disconnect()
   }, [])
   useEffect(() => {
-    const mq = matchMedia('(prefers-reduced-motion: reduce)')
+    // phones get the stacked story too: one chapter per screen can't hold these exhibits
+    const mq = matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px)')
     const sync = () => setMotion(!mq.matches)
     sync()
     mq.addEventListener('change', sync)
@@ -92,8 +93,15 @@ export function ChainJourney({ ctaHref }: { ctaHref: string }) {
             {journeyStory.map((s, i) => {
               const Example = Examples[i]
               return (
-                <article key={s.title} className="journey__scene" data-active={i === current} inert={motion && i !== current ? true : undefined}>
+                <article
+                  key={s.title}
+                  className="journey__scene"
+                  data-active={i === current}
+                  data-theme={motion ? undefined : chapterThemes[i]}
+                  inert={motion && i !== current ? true : undefined}
+                >
                   <div className="journey__narration">
+                    {!motion && <p className="journey__layer">{layers[i]}</p>}
                     <h2>{s.title}</h2>
                     <p>{s.text}</p>
                     <p className="journey__detail">{s.detail}</p>
@@ -108,7 +116,12 @@ export function ChainJourney({ ctaHref }: { ctaHref: string }) {
                 </article>
               )
             })}
-            <article className="journey__scene journey__outro" data-active={current === 5} inert={motion && current !== 5 ? true : undefined}>
+            <article
+              className="journey__scene journey__outro"
+              data-active={current === 5}
+              data-theme={motion ? undefined : chapterThemes[5]}
+              inert={motion && current !== 5 ? true : undefined}
+            >
               <div className="journey__outro-content">
                 <p>From on-chain worlds to the systems behind every request.</p>
                 <h2>

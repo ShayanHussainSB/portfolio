@@ -652,9 +652,11 @@ kbd { font: 11px var(--mono); border: 1px solid currentColor; border-radius: 3px
 .journey__footer { position:absolute; bottom:28px; left:var(--gutter); right:var(--gutter); display:flex; justify-content:space-between; color:var(--j-soft); font:11px var(--mono); }
 .journey[data-motion='false'] .journey__pin { height:auto; }
 .journey[data-motion='false'] .journey__stage { position:relative; height:auto; overflow:visible; }
-.journey[data-motion='false'] .journey__nav,.journey[data-motion='false'] .journey__footer { display:none; }
-.journey[data-motion='false'] .journey__chapters { position:relative; inset:auto; padding:50px var(--gutter); }
-.journey[data-motion='false'] .journey__scene { position:relative; visibility:visible; opacity:1; padding:50px 0; }
+.journey[data-motion='false'] :is(.journey__nav, .journey__footer, .journey__shade) { display:none; }
+.journey[data-motion='false'] .journey__chapters { position:relative; inset:auto; padding:0; overflow:visible; }
+/* stacked: each chapter is its own band, in its layer's palette, so the page reads as a descent */
+.journey[data-motion='false'] .journey__scene { position:relative; visibility:visible; opacity:1; min-height:0; padding:clamp(56px,8vw,110px) var(--gutter); background:var(--j-bg); color:var(--j-text); }
+.journey__layer { font:11px var(--mono); color:var(--j-accent); letter-spacing:.04em; margin-bottom:14px; }
 @media(max-width:760px) {
   .journey__nav { top:14px; gap:8px; }
   .journey__nav button { font-size:9px; line-height:1.3; }
@@ -681,9 +683,9 @@ kbd { font: 11px var(--mono); border: 1px solid currentColor; border-radius: 3px
 }
 .journey__gallery img { height:auto; }
 .journey__exhibit { min-width:0; }
-.journey { --j-bg:#080d19; --j-text:#f2f7fa; --j-soft:#b9ccda; --j-accent:#a0f1d0; --j-panel:#0b1927f2; --j-inset:#060e18; --j-edge:#526371; --j-code:#c7b8ff; --j-cell:#397c78; --j-fault:#ffb3b0; --j-shade-strong:#080d19e8; --j-shade-mid:#080d1980; }
-.journey[data-theme='light'] { --j-bg:#eaf2ef; --j-text:#172e35; --j-soft:#3b5862; --j-accent:#116849; --j-panel:#f6faf4f5; --j-inset:#dce9e5; --j-edge:#8ba6a6; --j-code:#64469c; --j-cell:#579088; --j-fault:#a52d28; --j-shade-strong:#eaf2efed; --j-shade-mid:#eaf2ef99; }
-.journey[data-theme='darker'] { --j-bg:#020409; --j-text:#f3f5f7; --j-soft:#b1bdca; --j-accent:#c2f78d; --j-panel:#080d13f5; --j-inset:#000; --j-edge:#47515b; --j-code:#e3c4f1; --j-cell:#4f7355; --j-fault:#ffa6a6; --j-shade-strong:#020409ee; --j-shade-mid:#02040988; }
+.journey, .journey__scene[data-theme='dark'] { --j-bg:#080d19; --j-text:#f2f7fa; --j-soft:#b9ccda; --j-accent:#a0f1d0; --j-panel:#0b1927f2; --j-inset:#060e18; --j-edge:#526371; --j-code:#c7b8ff; --j-cell:#397c78; --j-fault:#ffb3b0; --j-shade-strong:#080d19e8; --j-shade-mid:#080d1980; }
+.journey[data-theme='light'], .journey__scene[data-theme='light'] { --j-bg:#eaf2ef; --j-text:#172e35; --j-soft:#3b5862; --j-accent:#116849; --j-panel:#f6faf4f5; --j-inset:#dce9e5; --j-edge:#8ba6a6; --j-code:#64469c; --j-cell:#579088; --j-fault:#a52d28; --j-shade-strong:#eaf2efed; --j-shade-mid:#eaf2ef99; }
+.journey[data-theme='darker'], .journey__scene[data-theme='darker'] { --j-bg:#020409; --j-text:#f3f5f7; --j-soft:#b1bdca; --j-accent:#c2f78d; --j-panel:#080d13f5; --j-inset:#000; --j-edge:#47515b; --j-code:#e3c4f1; --j-cell:#4f7355; --j-fault:#ffa6a6; --j-shade-strong:#020409ee; --j-shade-mid:#02040988; }
 .journey__footer { align-items:center; }
 .journey__gallery .nft-tile { display:block; min-width:0; border:0; padding:0; text-align:left; background:var(--j-panel); color:var(--j-text); cursor:pointer; transform-origin:center; transition:transform .22s,box-shadow .22s; }
 .nft-tile:hover,.nft-tile:focus-visible { transform:translateY(-7px) scale(1.08); z-index:2; box-shadow:0 12px 30px #0008; outline:2px solid var(--j-accent); }
@@ -742,7 +744,6 @@ kbd { font: 11px var(--mono); border: 1px solid currentColor; border-radius: 3px
 .journey__handoff i { width:8px; height:8px; background:var(--j-accent); border-radius:50%; animation:handoff-flow 2s ease-in-out infinite;  }
 .journey__handoff b { font:12px var(--mono); color:var(--j-accent); }
 @keyframes handoff-flow { 50% { transform:translateX(25px); opacity:.3; } }
-.journey[data-motion='false'] .journey__footer { display:flex; position:relative; left:auto; right:auto; bottom:auto; padding:20px var(--gutter); }
 @media(max-width:760px) {
   .nft-viewer__body { grid-template-columns:1fr; }
   .nft-viewer__body > img { max-height:45svh; object-fit:contain; background:var(--j-inset); }
@@ -908,3 +909,25 @@ kbd { font: 11px var(--mono); border: 1px solid currentColor; border-radius: 3px
   .asset-roundtrip > p:not(.journey-demo__note) { min-height:66px; }
 }
 .asset-roundtrip > h3 { min-height:2.2em; }
+/* phones read the stacked story: room to breathe, so normal type sizes and a three-column gallery */
+@media (max-width: 760px) {
+  .journey[data-motion='false'] .journey__narration h2 { font-size:clamp(34px,10vw,48px); }
+  .journey[data-motion='false'] .journey__narration > p { font-size:16px; line-height:1.55; margin-top:16px; }
+  .journey[data-motion='false'] .journey__narration :is(.journey__detail, .journey__mechanism) { font-size:14px; }
+  .journey[data-motion='false'] .journey__narration .journey__mechanism { padding-top:16px; }
+  .journey[data-motion='false'] .journey__scene { gap:32px; }
+  .journey[data-motion='false'] .journey__gallery { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-items:start; transform:none; }
+  .journey[data-motion='false'] .nft-tile > span { font-size:10px; padding:6px; min-height:0; line-height:1.25; }
+  .journey[data-motion='false'] .journey__art-credit { font-size:12px; }
+  .journey[data-motion='false'] .journey-demo { padding:18px; }
+  .journey[data-motion='false'] .journey-demo__note { font-size:11px; }
+  .journey[data-motion='false'] .expedition__world { height:150px; }
+  .journey[data-motion='false'] .expedition__head { font-size:10px; }
+  .journey[data-motion='false'] .expedition__choices span,
+  .journey[data-motion='false'] .expedition__destinations button { font-size:11px; }
+  .journey[data-motion='false'] .expedition__choices small,
+  .journey[data-motion='false'] .expedition__destinations span { font-size:10px; }
+  .journey[data-motion='false'] .expedition__status p { font-size:13px; }
+  .journey[data-motion='false'] :is(.compression-play, .echo-play) > p:not(.journey-demo__note) { font-size:13px; }
+  .journey[data-motion='false'] .journey__outro h2 { margin:20px 0; }
+}

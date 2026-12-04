@@ -1,12 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 import sources from '../assets/photos/journey-sources.json'
 
-const files = import.meta.glob('../assets/photos/journey-*.jpg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
-const names: Record<string, string> = { madlads: 'Mad Lads', solpatrol: 'Sol Patrol', fox: 'Famous Fox Federation', tff: 'Transdimensional Fox Federation' }
-const gallery = Object.entries(files).map(([path, url]) => {
-  const source = sources.find((s) => path.endsWith('/' + s.file))
-  const slug = path.includes('tff') ? 'tff' : path.includes('fox') ? 'fox' : path.includes('solpatrol') ? 'solpatrol' : 'madlads'
-  return { url, collection: names[slug], name: source?.name ?? names[slug], source: source?.source, worked: slug === 'madlads' || slug === 'solpatrol' }
+const files = import.meta.glob('../assets/photos/journey-*-400.jpg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
+// a walk through the scene: my work's collections, mixed in with the rest of Solana's
+const ORDER = [
+  'madlads-10',
+  'fracture-jade',
+  'solpatrol-12',
+  'okaybears-1623',
+  'fox-3028',
+  'smb-1880',
+  'fracture-rose',
+  'madlads-12',
+  'tensorians-3163',
+  'solpatrol-14',
+  'froganas-105',
+  'cets-4991',
+]
+const WORK = ['Mad Lads', 'Sol Patrol', 'The Fracture']
+const gallery = ORDER.map((id) => {
+  const file = `journey-${id}-400.jpg`,
+    url = files[`../assets/photos/${file}`],
+    source = sources.find((s) => s.file === file)
+  if (!url || !source) throw new Error(`journey gallery: ${file} is missing its image or its source`)
+  return { url, collection: source.collection, name: source.name, source: source.source, worked: WORK.includes(source.collection) }
 })
 
 export function JourneyGallery() {
@@ -32,7 +49,7 @@ export function JourneyGallery() {
         ))}
       </div>
       <p className="journey__art-credit">
-        Pick a portrait to explore. Sol Patrol & Mad Lads connect to my work; Fox collections illustrate the wider ecosystem.
+        Pick one to explore. Mad Lads, Sol Patrol and The Fracture connect to my work; the rest are the wider Solana NFT scene I built in.
       </p>
       <dialog
         className="nft-viewer"
