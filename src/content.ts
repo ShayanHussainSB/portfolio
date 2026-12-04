@@ -161,8 +161,7 @@ export const content = {
   /** Private and unlaunched: no links. Usher models its rules; the others are drawings. Shown above Usher. */
   building: {
     title: 'Coming soon',
-    note: 'Private and not launched yet, so no links. Usher’s sheet models its rules; the other two are drawings of the idea. None of them run the private code.',
-    drawing: 'A drawing of the idea, not the product.',
+    note: 'Private and not launched yet, so no links. Usher’s sheet models its rules, Kinged’s board plays a real game by its rules, and Sathi is a drawing of the idea. None of them run the private code.',
   },
   person: {
     name: 'Shayan M Hussain',
@@ -540,6 +539,7 @@ export const content = {
         'Postgres and PostGIS geo-matching of nearby workers.',
         'The backend’s first phase is complete. Coming soon; the repo is private.',
       ],
+      drawing: 'A request lands; only workers whose radius reaches it light up. A drawing of the idea.',
     },
     kinged: {
       headline: 'One rule book. Two runtimes.',
@@ -550,8 +550,10 @@ export const content = {
       details: [
         'Turkish Dama first; American/English Checkers and International Draughts once the engine and game loop are proven.',
         'Elixir/Phoenix server with a real-time WebSocket channel per game; React client with an SVG board.',
+        'The board above replays a 101-move game under Kinged’s rules: forward and sideways men, compulsory longest captures, flying kings. They’re ported to TypeScript for this page and checked against Kinged’s own perft corpus.',
         'Perft and property tests on the engine. Coming soon; the repo is private.',
       ],
+      drawing: 'A real game of Turkish Dama, move by move: white discs, black rings, kings double-ringed.',
     },
     record: {
       title: 'Why me',

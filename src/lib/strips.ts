@@ -3,6 +3,8 @@
  * Every scene is a pure function of time t (seconds), so a frame can be drawn at any t: reduced motion
  * draws one still frame, and nothing carries state between frames.
  */
+import { replay, type Game } from './dama'
+
 export interface Ink {
   paper: string
   accent: string
@@ -542,59 +544,122 @@ const sathi: Scene = (g, w, h, t, ink) => {
   if (u > 0.25) label(g, ink, `${near} nearby`, w - 10, h - 8, 'right')
 }
 
-/** Kinged: a Turkish Dama man moves straight along the row, jumps every piece in its way, and is crowned at the end. */
+/** Kinged: a whole game of Turkish Dama, replayed move by move under the real rules (lib/dama.ts), until White wins. */
+let dama: { game: Game; start: number[]; end: number } | null = null
+const damaTimeline = () => {
+  if (dama) return dama
+  const game = replay(),
+    start: number[] = []
+  let at = 0
+  for (const m of game.moves) start.push(at), (at += (m.captured.length ? 0.35 + 0.4 * (m.path.length - 1) : 0.5) + 0.3)
+  return (dama = { game, start, end: at + 3.4 })
+}
 const kinged: Scene = (g, w, h, t, ink) => {
-  const cell = Math.min(h - 16, 34),
-    n = Math.max(5, Math.floor((w - 20) / cell)),
-    x0 = (w - n * cell) / 2,
-    y0 = (h - cell) / 2
-  // path: step, jump, step, jump... over men on columns 2, 5, 8...
-  const stops = [0]
-  while (stops[stops.length - 1] < n - 1) {
-    const at = stops[stops.length - 1]
-    stops.push(at % 3 === 1 && at + 2 <= n - 1 ? at + 2 : at + 1)
-  }
-  const MOVE = 0.6,
-    HOLD = 1.6,
-    cycle = stops.length * MOVE + HOLD,
-    u = t % cycle
-  const k = Math.min(stops.length - 1, Math.floor(u / MOVE)),
-    f = smooth((u - k * MOVE) / MOVE)
-  const from = stops[k],
-    to = stops[Math.min(stops.length - 1, k + 1)]
-  const pos = k >= stops.length - 1 ? from : from + (to - from) * f
+  const { game, start, end } = damaTimeline()
+  const u = t % end
+  let k = start.length - 1
+  while (k > 0 && start[k] > u) k--
+  const m = game.moves[k],
+    over = u >= start[k] + (m.captured.length ? 0.35 + 0.4 * (m.path.length - 1) : 0.5) + 0.3 && k === start.length - 1
+  const legs = m.path.length - 1,
+    span = m.captured.length ? 0.35 + 0.4 * legs : 0.5,
+    p = clamp((u - start[k]) / span) // how far along this move
+  // a strip lays the board out beside its caption; a poster stacks them
+  const wide = w > h * 2.2
+  const size = wide ? h - 8 : Math.min(h - 30, w - 20),
+    cell = size / 8,
+    x0 = wide ? 10 : (w - size) / 2,
+    y0 = wide ? 4 : 6
+  const cx = (s: number) => x0 + (s & 7) * cell + cell / 2,
+    cy = (s: number) => y0 + (s >> 3) * cell + cell / 2
+  g.strokeStyle = ink.paper
   g.lineWidth = 1
-  for (let i = 0; i < n; i++) {
-    g.globalAlpha = i % 2 ? 0.14 : 0.06
-    g.fillStyle = ink.paper
-    g.fillRect(x0 + i * cell, y0, cell, cell)
+  g.globalAlpha = 0.28
+  for (let i = 1; i < 8; i++) {
+    line(g, x0 + i * cell, y0, x0 + i * cell, y0 + size)
+    line(g, x0, y0 + i * cell, x0 + size, y0 + i * cell)
   }
-  const cx = (i: number) => x0 + i * cell + cell / 2,
-    cy = y0 + cell / 2,
-    r = cell * 0.32
-  // opponents still on the board: those the man has not jumped yet
-  for (let i = 2; i < n - 1; i += 3) {
-    if (pos > i) continue
-    g.globalAlpha = 0.9
-    g.strokeStyle = ink.paper
-    g.lineWidth = 1.5
-    g.beginPath()
-    g.arc(cx(i), cy, r, 0, Math.PI * 2)
-    g.stroke()
+  g.globalAlpha = 0.9
+  g.lineWidth = 1.5
+  g.strokeRect(x0, y0, size, size)
+  // the move's trail
+  g.globalAlpha = 0.55 * (1 - clamp((u - start[k] - span) / 0.3) * 0.5)
+  g.setLineDash([2, 3])
+  g.beginPath()
+  m.path.forEach((s, i) => (i ? g.lineTo(cx(s), cy(s)) : g.moveTo(cx(s), cy(s))))
+  g.stroke()
+  g.setLineDash([])
+  const before = game.boards[k],
+    after = game.boards[k + 1],
+    from = m.path[0]
+  const piece = (v: number, x: number, y: number) => {
+    if (!v) return
+    const r = cell * 0.36
+    g.globalAlpha = 1
+    g.lineWidth = Math.max(1.2, cell * 0.08)
+    if (v > 0) {
+      g.fillStyle = ink.accent
+      dot(g, x, y, r)
+    } else {
+      g.strokeStyle = ink.paper
+      g.beginPath()
+      g.arc(x, y, r - g.lineWidth / 2, 0, Math.PI * 2)
+      g.stroke()
+    }
+    if (Math.abs(v) === 2) {
+      g.strokeStyle = ink.paper
+      g.lineWidth = Math.max(1, cell * 0.06)
+      g.beginPath()
+      g.arc(x, y, r * 0.5, 0, Math.PI * 2)
+      g.stroke()
+    }
   }
-  const jump = to - from === 2 && k < stops.length - 1 ? Math.sin(f * Math.PI) * cell * 0.45 : 0
+  // which leg the mover is on, and which victims it has already passed
+  const along = p * legs,
+    leg = Math.min(legs - 1, Math.floor(along)),
+    f = smooth(along - leg)
+  const mx = cx(m.path[leg]) + (cx(m.path[leg + 1]) - cx(m.path[leg])) * f,
+    my = cy(m.path[leg]) + (cy(m.path[leg + 1]) - cy(m.path[leg])) * f
+  for (let s = 0; s < 64; s++) {
+    if (s === from) continue
+    const victim = m.captured.indexOf(s)
+    if (victim < 0) piece(p >= 1 ? after[s] : before[s], cx(s), cy(s))
+    else if (along < victim + 1) piece(before[s], cx(s), cy(s))
+    else {
+      // taken: a flash, then gone
+      const gone = clamp((along - victim - 1) * 2.5)
+      g.globalAlpha = 1 - gone
+      g.strokeStyle = ink.fault
+      g.lineWidth = 1.5
+      g.beginPath()
+      g.arc(cx(s), cy(s), cell * (0.3 + gone * 0.5), 0, Math.PI * 2)
+      g.stroke()
+    }
+  }
+  const to = m.path[legs]
+  if (p < 1) piece(before[from], mx, my)
+  else {
+    piece(after[to], cx(to), cy(to))
+    if (Math.abs(after[to]) === 2 && Math.abs(before[from]) === 1) {
+      const c = clamp((u - start[k] - span) / 0.3)
+      g.globalAlpha = 1 - c
+      g.strokeStyle = ink.accent
+      g.lineWidth = 2
+      g.beginPath()
+      g.arc(cx(to), cy(to), cell * (0.4 + c * 0.6), 0, Math.PI * 2)
+      g.stroke()
+    }
+  }
+  // caption: the move in Kinged's square numbers, the material, and the result
+  const count = (b: Int8Array, side: number) => b.reduce((n, v) => n + (v * side > 0 ? 1 : 0), 0)
+  const now = p >= 1 ? after : before
+  g.globalAlpha = 0.9
+  g.fillStyle = ink.paper
+  const text = [`${k + 1}. ${k % 2 ? 'black' : 'white'}  ${m.path.join(m.captured.length ? 'x' : '-')}`, `white ${count(now, 1)} · black ${count(now, -1)}`]
+  if (over) text[1] = `white wins in ${game.moves.length} moves`
+  if (wide) text.forEach((l, i) => label(g, ink, l, x0 + size + 14, y0 + 14 + i * 14))
+  else label(g, ink, `${text[0]}   ${text[1]}`, w / 2, y0 + size + 17, 'center')
   g.globalAlpha = 1
-  g.fillStyle = ink.accent
-  dot(g, x0 + pos * cell + cell / 2, cy - jump, r)
-  if (pos >= n - 1) {
-    g.strokeStyle = ink.paper
-    g.lineWidth = 1.5
-    g.beginPath()
-    g.arc(cx(n - 1), cy, r * 0.55, 0, Math.PI * 2)
-    g.stroke()
-    g.fillStyle = ink.paper
-    label(g, ink, 'kinged', cx(n - 1), y0 - 3, 'center')
-  }
 }
 
 export const SCENES = { hitlimit, bunway, state, kaput, scroller, usher, quarry, jhunt, vigil, sathi, kinged }

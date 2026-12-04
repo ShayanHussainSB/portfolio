@@ -21,7 +21,7 @@ export function BuildingStop({ id }: { id: 'sathi' | 'kinged' }) {
       panel={
         <figure className="sheet drawn">
           <Strip id={id} film />
-          <figcaption className="mono">{content.building.drawing}</figcaption>
+          <figcaption className="mono">{c.drawing}</figcaption>
         </figure>
       }
     />
