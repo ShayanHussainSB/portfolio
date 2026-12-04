@@ -1,7 +1,8 @@
 import { content } from '../content'
 import { StopSheet } from './StopSheet'
+import { Strip } from './Strip'
 
-/** A project whose live site is the demo: the real thing, framed on its sheet. */
+/** An open project with its own site: its strip drawn at poster size, and a Visit button to the real thing. */
 export function SiteStop({ id }: { id: 'jhunt' | 'vigil' }) {
   const c = content.stops[id]
   return (
@@ -24,9 +25,10 @@ export function SiteStop({ id }: { id: 'jhunt' | 'vigil' }) {
         </>
       }
       panel={
-        <div className="sheet site">
-          <iframe className="site__page" src={c.visit.href} title={c.frameTitle} sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" />
-        </div>
+        <figure className="sheet drawn">
+          <Strip id={id} film />
+          <figcaption className="mono">{c.drawing}</figcaption>
+        </figure>
       }
     />
   )

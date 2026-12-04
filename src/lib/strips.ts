@@ -460,19 +460,36 @@ const vigil: Scene = (g, w, h, t, ink) => {
   g.strokeStyle = ink.paper
   g.lineWidth = 1.2
   g.globalAlpha = 0.7
+  // dunes on the horizon
+  g.beginPath()
+  for (let x = 0; x <= w; x += 6) g.lineTo(x, ground - 4 - (Math.sin(x / 37) + Math.sin(x / 13 + 2) * 0.4 + 1) * Math.min(6, h * 0.06))
+  g.stroke()
   line(g, 0, ground, w, ground)
   // the sun crosses once a sol
   g.globalAlpha = Math.sin(u * Math.PI) * 0.9
   g.fillStyle = ink.accent
   dot(g, w * 0.1 + u * w * 0.8, ground - Math.sin(u * Math.PI) * (h - 26), 4)
   // the base: a dome and a hatch
-  const bx = w * 0.5
+  const bx = w * 0.5,
+    dome = Math.max(14, Math.min(28, h * 0.22))
   g.globalAlpha = 1
   g.lineWidth = 1.5
   g.beginPath()
-  g.arc(bx, ground, 14, Math.PI, 0)
+  g.arc(bx, ground, dome, Math.PI, 0)
   g.stroke()
-  g.strokeRect(bx + 14, ground - 7, 12, 7)
+  g.strokeRect(bx + dome, ground - dome * 0.5, dome * 0.85, dome * 0.5)
+  // two solar panels, tilted to the sun; dust makes one dimmer each sol
+  for (const [i, px] of [bx - dome * 2.6, bx - dome * 1.6].entries()) {
+    g.globalAlpha = i === sol % 2 ? 0.45 : 1
+    g.fillStyle = ink.accent
+    g.save()
+    g.translate(px, ground - dome * 0.45)
+    g.rotate(-0.5 + u)
+    g.fillRect(-dome * 0.4, -2, dome * 0.8, 4)
+    g.restore()
+    g.globalAlpha = 1
+    line(g, px, ground - dome * 0.45, px, ground)
+  }
   // air: a sawtooth leak, topped up twice a sol
   const air = 0.45 + 0.5 * (1 - ((u * 2) % 1) * 0.6)
   g.globalAlpha = 0.9

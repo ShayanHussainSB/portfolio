@@ -209,11 +209,9 @@ summary { cursor: pointer; font-size: 15px; font-weight: 600; width: fit-content
 .visit span.mono { font-size: 11.5px; opacity: 0.72; overflow-wrap: anywhere; }
 .visit:is(:hover, :focus-visible) { translate: -2px -2px; box-shadow: 9px 9px 0 var(--deep), 9px 9px 0 1.5px var(--hue); }
 .visit:active { translate: 4px 4px; box-shadow: 0 0 0 var(--deep); }
-.site { padding: clamp(8px, 1vw, 12px); }
-.site__page { display: block; width: 100%; height: clamp(420px, 62vh, 640px); border: 0; border-radius: 2px; background: #fff; }
-.sheet.building { margin: 0; background: var(--hue); padding: 0; overflow: hidden; box-shadow: 12px 12px 0 var(--deep), 12px 12px 0 1.5px var(--hue); }
-.building .reel { position: static; opacity: 1; display: block; width: 100%; height: clamp(220px, 26vw, 340px); }
-.building figcaption { padding: 10px 16px 12px; font-size: 11.5px; color: var(--ink); border-top: 1.5px solid var(--ink); }
+.sheet.drawn { margin: 0; background: var(--hue); padding: 0; overflow: hidden; box-shadow: 12px 12px 0 var(--deep), 12px 12px 0 1.5px var(--hue); }
+.drawn .reel { position: static; opacity: 1; display: block; width: 100%; height: clamp(220px, 26vw, 340px); }
+.drawn figcaption { padding: 10px 16px 12px; font-size: 11.5px; color: var(--ink); border-top: 1.5px solid var(--ink); }
 
 .sheet { background: var(--paper); color: var(--ink); padding: clamp(18px, 2.2vw, 30px); border-radius: 3px; box-shadow: 12px 12px 0 var(--hue); }
 .resp, .klog { font-size: 11.5px; line-height: 1.75; background: var(--ink); color: var(--paper); padding: 16px; border-radius: 2px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }

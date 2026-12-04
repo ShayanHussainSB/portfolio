@@ -501,10 +501,10 @@ export const content = {
       headline: 'It finds the jobs. You do the applying.',
       // GitHub description, ShayanHussainSB/jhunt
       sentence:
-        'That is jhunt’s own site, live in your tab. The dashboard itself runs on your machine with the AI agent you already have: Claude Code, Codex or Gemini CLI. No account, no API key, no auto-apply.',
+        'Postings stream in, a scorer reads each one against your profile, and only the strong fits go on to a tailored resume. It runs on your machine with the AI agent you already have: Claude Code, Codex or Gemini CLI. No account, no API key, no auto-apply.',
       // real line from tools/score_jobs.js
       code: 'fit = Math.max(1, Math.min(need.length < 3 ? 7 : 9, fit)) // a script never gives 10, and few clear requirements cap it at 7',
-      frameTitle: 'jhunt’s website',
+      drawing: 'Weak fits fall away at the gate; strong ones are kept. A drawing, not the dashboard.',
       details: [
         'Free job fetch from 9 public job boards and the boards of companies you watch. Scams, agencies and jobs that exclude your country are dropped. No AI, no quota.',
         'A rule scorer reads each posting and checks every requirement against your profile. An AI score reads it in full and names the gaps.',
@@ -515,11 +515,12 @@ export const content = {
       repoLabel: 'Source on GitHub',
     },
     vigil: {
-      headline: 'Keep a Mars base alive. In this tab.',
-      sentence: 'That is the real game, running from its own site. Chapter 1 of 6 is playable; the rest is building.',
+      headline: 'Keep a Mars base alive for five sols.',
+      sentence:
+        'Sols pass, the sun crosses, a seal leaks and the crew keeps topping up the air. Chapter 1 of 6 is playable on its own site; the rest is building.',
       // real line from engine/constants.ts
       code: 'export const LEAK_FRACTION_PER_SOL = { value: 0.12, unit: "/sol", kind: "game" } as const satisfies Constant;',
-      frameTitle: 'Mission Vigil, the game',
+      drawing: 'Five sols, one base, a slow leak. A drawing, not the game.',
       details: [
         'Built with team JointOps for the NASA Space Apps Challenge 2026.',
         'Each constant is either a real figure with its source or marked as a game rule, like the leak above.',
