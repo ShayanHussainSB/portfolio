@@ -20,13 +20,13 @@ const STOPS: Record<Id, () => ReactElement> = {
   scroller: ScrollerStop,
   jhunt: () => <SiteStop id="jhunt" />,
   vigil: () => <SiteStop id="vigil" />,
-  usher: UsherStop,
   quarry: QuarryStop,
+  usher: UsherStop,
   sathi: () => <BuildingStop id="sathi" />,
   kinged: () => <BuildingStop id="kinged" />,
 }
 // a heading above the first project of each group
-const GROUPS: Partial<Record<Id, { title: string; note: string }>> = { usher: content.upcoming, sathi: content.building }
+const GROUPS: Partial<Record<Id, { title: string; note: string }>> = { quarry: content.upcoming, usher: content.building }
 const ids = Object.keys(STOPS) as Id[]
 const a = content.all
 

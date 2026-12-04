@@ -111,14 +111,14 @@ export const content = {
     sathi: {
       name: 'Sathi',
       kind: 'Marketplace backend',
-      note: 'Building · private',
+      note: 'Coming soon · private repo',
       vision:
         'Sathi connects people in Karachi with verified nearby workers for errands and skilled services. Its API matches each request only to workers whose own radius covers it.',
     },
     kinged: {
       name: 'Kinged',
       kind: 'Checkers and draughts',
-      note: 'Building · private',
+      note: 'Coming soon · private repo',
       vision:
         'Kinged is a multi-variant checkers and draughts platform, starting with Turkish Dama. One Rust rules engine decides every move, on the server and in the browser.',
     },
@@ -128,7 +128,7 @@ export const content = {
   featured: ['hitlimit', 'quarry', 'scroller'] as const,
   all: {
     title: 'All work',
-    count: (n: number) => `${n} projects. The live ones run in your tab; the ones still building are drawn.`,
+    count: (n: number) => `${n} projects. The open-source ones run in your tab; the private ones are modelled or drawn.`,
     close: 'Close',
     listTitle: '~/projects',
     command: 'ls -l ~/projects',
@@ -153,15 +153,15 @@ export const content = {
     placeholder: 'type a command',
     tryLabel: 'try',
   },
-  /** Coming soon or early access, private repos: their sheets model the rules (they don't run the code). Shown above Usher. */
+  /** Early access, private repo: their sheets model the rules (they don't run the code). Shown above Quarry. */
   upcoming: {
-    title: 'Coming soon and early access',
-    note: 'Usher is coming soon; Quarry is in invite-only alpha. Both repos are private. These two sheets model their rules; they don’t run the private code.',
+    title: 'Early access',
+    note: 'Quarry is in invite-only alpha and its repo is private. This sheet models its rules; it doesn’t run the private code.',
   },
-  /** Private and unlaunched: no links, and a drawing instead of a demo. Shown above Sathi. */
+  /** Private and unlaunched: no links. Usher models its rules; the others are drawings. Shown above Usher. */
   building: {
-    title: 'Building',
-    note: 'Private and still being built, so no links yet. The drawings show the idea; they don’t run the private code.',
+    title: 'Coming soon',
+    note: 'Private and not launched yet, so no links. Usher’s sheet models its rules; the other two are drawings of the idea. None of them run the private code.',
     drawing: 'A drawing of the idea, not the product.',
   },
   person: {
@@ -537,7 +537,7 @@ export const content = {
       details: [
         'NestJS REST API with OpenAPI, rate limiting and socket.io real-time updates.',
         'Postgres and PostGIS geo-matching of nearby workers.',
-        'The backend’s first phase is complete; it hasn’t launched. The repo is private.',
+        'The backend’s first phase is complete. Coming soon; the repo is private.',
       ],
     },
     kinged: {
@@ -549,7 +549,7 @@ export const content = {
       details: [
         'Turkish Dama first; American/English Checkers and International Draughts once the engine and game loop are proven.',
         'Elixir/Phoenix server with a real-time WebSocket channel per game; React client with an SVG board.',
-        'Perft and property tests on the engine. In development; the repo is private.',
+        'Perft and property tests on the engine. Coming soon; the repo is private.',
       ],
     },
     record: {
