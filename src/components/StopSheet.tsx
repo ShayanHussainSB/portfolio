@@ -17,10 +17,12 @@ interface Props {
   panel: ReactNode
   /** Pull-out detail. */
   details: ReactNode
+  /** The project's own live site, as a big button in its hue. */
+  visit?: { label: string; href: string }
 }
 
 /** One project: its name at full width, the claim on the left, the real thing running on the right. */
-export function StopSheet({ id, headline, sentence, code, children, panel, details }: Props) {
+export function StopSheet({ id, headline, sentence, code, children, panel, details, visit }: Props) {
   const project = content.projects[id]
   const all = useContext(InAll)
   const dom = all ? `all-${id}` : id
@@ -38,11 +40,19 @@ export function StopSheet({ id, headline, sentence, code, children, panel, detai
       <div className="project__copy">
         <h3>{headline}</h3>
         <p>{sentence}</p>
+        {visit && (
+          <a className="visit" href={visit.href} target="_blank" rel="noopener">
+            <b>
+              {visit.label} <span aria-hidden="true">↗</span>
+            </b>
+            <span className="mono">{visit.href.replace(/^https:\/\//, '').replace(/\/$/, '')}</span>
+          </a>
+        )}
         <pre className="code">
           <code>{code}</code>
         </pre>
         {children}
-        <details>
+        <details open>
           <summary>{content.stops.detailsLabel}</summary>
           <div className="details__body">{details}</div>
         </details>

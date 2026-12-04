@@ -1,10 +1,12 @@
 import { Fragment, useEffect, useRef, type CSSProperties, type ReactElement } from 'react'
 import { content } from '../content'
+import { BuildingStop } from './BuildingStop'
 import { BunwayStop } from './BunwayStop'
 import { HitlimitStop } from './HitlimitStop'
 import { KaputStop } from './KaputStop'
 import { QuarryStop } from './QuarryStop'
 import { ScrollerStop } from './ScrollerStop'
+import { SiteStop } from './SiteStop'
 import { StateStop } from './StateStop'
 import { InAll } from './StopSheet'
 import { UsherStop } from './UsherStop'
@@ -16,9 +18,15 @@ const STOPS: Record<Id, () => ReactElement> = {
   state: StateStop,
   kaput: KaputStop,
   scroller: ScrollerStop,
+  jhunt: () => <SiteStop id="jhunt" />,
+  vigil: () => <SiteStop id="vigil" />,
   usher: UsherStop,
   quarry: QuarryStop,
+  sathi: () => <BuildingStop id="sathi" />,
+  kinged: () => <BuildingStop id="kinged" />,
 }
+// a heading above the first project of each group
+const GROUPS: Partial<Record<Id, { title: string; note: string }>> = { usher: content.upcoming, sathi: content.building }
 const ids = Object.keys(STOPS) as Id[]
 const a = content.all
 
@@ -43,22 +51,6 @@ export function Index() {
             </a>
           </li>
         ))}
-      </ul>
-      <p className="index__cmd index__cmd--more mono">
-        <span aria-hidden="true">$ </span>
-        {content.more.command}
-      </p>
-      <ul>
-        {content.more.items.map((p) => {
-          const row = (
-            <>
-              <b>{p.name}</b>
-              <span>{p.kind}</span>
-              <span>{p.note}</span>
-            </>
-          )
-          return <li key={p.name}>{p.href ? <a href={p.href}>{row}</a> : <div>{row}</div>}</li>
-        })}
       </ul>
       <p className="index__sum">{a.summary(ids.length, content.featured.length)}</p>
       <a className="index__all" href="#all">
@@ -120,12 +112,13 @@ export function AllWork({ target, onClose }: { target: string | null; onClose: (
             <p className="all__count">{a.count(ids.length)}</p>
             {ids.map((id) => {
               const Stop = STOPS[id]
-              if (id !== 'usher') return <Stop key={id} />
+              const group = GROUPS[id]
+              if (!group) return <Stop key={id} />
               return (
                 <Fragment key={id}>
                   <header className="upcoming">
-                    <h3>{content.upcoming.title}</h3>
-                    <p>{content.upcoming.note}</p>
+                    <h3>{group.title}</h3>
+                    <p>{group.note}</p>
                   </header>
                   <Stop />
                 </Fragment>

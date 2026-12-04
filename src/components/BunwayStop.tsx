@@ -38,6 +38,7 @@ export function BunwayStop() {
       headline={b.headline}
       sentence={b.sentence}
       code={b.code}
+      visit={b.visit}
       details={
         <>
           <ul>
@@ -46,7 +47,7 @@ export function BunwayStop() {
             ))}
           </ul>
           <p className="stop__install">
-            <code>{b.install}</code> · <a href={b.site}>{b.siteLabel}</a> · <a href={b.repo}>{b.repoLabel}</a>
+            <code>{b.install}</code> · <a href={b.repo}>{b.repoLabel}</a>
           </p>
         </>
       }

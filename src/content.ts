@@ -94,13 +94,41 @@ export const content = {
       vision:
         'A list of businesses is not a list of leads. Quarry works out what each one is missing and what to sell them, and shows the evidence behind every point of the score.',
     },
+    jhunt: {
+      name: 'jhunt',
+      kind: 'Job search dashboard',
+      note: 'Open source · runs on your own machine',
+      vision:
+        'Job boards are loud and auto-apply bots are worse. jhunt runs on your own computer: it fetches fresh remote jobs, scores your fit honestly with the gaps named, tailors an ATS resume from your real profile, and never applies for you.',
+    },
+    vigil: {
+      name: 'Mission Vigil',
+      kind: 'NASA Space Apps 2026 game',
+      note: 'Chapter 1 of 6 playable · building',
+      vision:
+        'A junior astronaut wakes a sleeping Mars base and has to keep it alive for five sols: power, air and a leaking seal, with real NASA data behind the numbers. No install, no account.',
+    },
+    sathi: {
+      name: 'Sathi',
+      kind: 'Marketplace backend',
+      note: 'Building · private',
+      vision:
+        'Sathi connects people in Karachi with verified nearby workers for errands and skilled services. Its API matches each request only to workers whose own radius covers it.',
+    },
+    kinged: {
+      name: 'Kinged',
+      kind: 'Checkers and draughts',
+      note: 'Building · private',
+      vision:
+        'Kinged is a multi-variant checkers and draughts platform, starting with Turkish Dama. One Rust rules engine decides every move, on the server and in the browser.',
+    },
   },
   /** Drafted from the facts in PRODUCT.md. TODO(Shayan): make each `vision` above sound like you. */
   /** The three on the main page, in order. Everything else lives behind "See all". */
   featured: ['hitlimit', 'quarry', 'scroller'] as const,
   all: {
     title: 'All work',
-    count: (n: number) => `${n} projects, each one running in your tab`,
+    count: (n: number) => `${n} projects. The live ones run in your tab; the ones still building are drawn.`,
     close: 'Close',
     listTitle: '~/projects',
     command: 'ls -l ~/projects',
@@ -125,21 +153,16 @@ export const content = {
     placeholder: 'type a command',
     tryLabel: 'try',
   },
-  /** Live early, private repos, still building: their sheets model the rules (they don't run the code). */
+  /** Live early, private repos, still building: their sheets model the rules (they don't run the code). Shown above Usher. */
   upcoming: {
     title: 'Live early, still building',
     note: 'Both are live; their repos are private. These two sheets model their rules; they don’t run the private code.',
   },
-  /** Rows under the main page's list: no demo sheet. `href` is the live site, else the public repo; private and unlaunched ones have none. */
-  more: {
-    command: 'ls -l ~/more',
-    items: [
-      { name: 'jhunt', kind: 'Job search dashboard', note: 'Open source · runs on your own machine', href: 'https://shayanhussainsb.github.io/jhunt/' },
-      { name: 'Mission Vigil', kind: 'NASA Space Apps 2026 game', note: 'Chapter 1 of 6 playable · building', href: 'https://mission-vigil.vercel.app' },
-      { name: 'Sathi', kind: 'Marketplace backend', note: 'Building · private' },
-      { name: 'Kinged', kind: 'Checkers platform', note: 'Building · private' },
-      { name: 'homesight', kind: 'Home network manager', note: 'Building · private' },
-    ] as { name: string; kind: string; note: string; href?: string }[],
+  /** Private and unlaunched: no links, and a drawing instead of a demo. Shown above Sathi. */
+  building: {
+    title: 'Building',
+    note: 'Private and still being built, so no links yet. The drawings show the idea; they don’t run the private code.',
+    drawing: 'A drawing of the idea, not the product.',
   },
   person: {
     name: 'Shayan M Hussain',
@@ -252,8 +275,7 @@ export const content = {
         'Tiered limits and auto-ban for repeat offenders. About 3.3K downloads a month.',
       ],
       install: 'bun add @joint-ops/hitlimit',
-      site: 'https://hitlimit.jointops.dev',
-      siteLabel: 'Website',
+      visit: { label: 'Visit hitlimit', href: 'https://hitlimit.jointops.dev' },
       repo: 'https://github.com/JointOps/hitlimit-monorepo',
       repoLabel: 'Source on GitHub',
     },
@@ -276,8 +298,7 @@ export const content = {
         'logger() and session() aren’t here: they write files and sign cookies with Bun and node:crypto, so in a browser they would have to be faked. These four run as published.',
       ],
       install: 'bun add bunway',
-      site: 'https://bunway.jointops.dev',
-      siteLabel: 'Website',
+      visit: { label: 'Visit bunWay', href: 'https://bunway.jointops.dev' },
       repo: 'https://github.com/JointOps/bunway',
       repoLabel: 'Source on GitHub',
     },
@@ -344,8 +365,7 @@ export const content = {
         'Zero config. Auto-detects Express, Fastify, Prisma, Redis, BullMQ, Mongoose and Knex. /health and /healthz endpoints.',
       ],
       install: 'npm install @joint-ops/kaput',
-      site: 'https://kaput-website.vercel.app',
-      siteLabel: 'Website',
+      visit: { label: 'Visit kaput', href: 'https://kaput-website.vercel.app' },
       repo: 'https://github.com/JointOps/kaput',
       repoLabel: 'Source on GitHub',
     },
@@ -380,8 +400,7 @@ export const content = {
         'Next chapter on its own, night mode, a sleep timer. Chrome and Firefox from one Manifest V3 codebase.',
         'The panels are drawn for this page; they are not from a real comic.',
       ],
-      site: 'https://shayanhussainsb.github.io/scroller/',
-      siteLabel: 'Install it',
+      visit: { label: 'Install scroller', href: 'https://shayanhussainsb.github.io/scroller/' },
       repo: 'https://github.com/ShayanHussainSB/scroller',
       repoLabel: 'Source on GitHub',
     },
@@ -416,9 +435,7 @@ export const content = {
         'Money is integer paisa end to end. The prices here are examples; the rupee format is Usher’s own formatPaisa.',
         'Phase 1 (foundation: login, cinemas, staff roles, audit log, CI) is done and deployed. Sales, gate and food are building. The repo is private.',
       ],
-      site: 'https://usher-five.vercel.app',
-      siteLabel: 'Open Usher',
-      private: 'repo is private',
+      visit: { label: 'Open Usher', href: 'https://usher-five.vercel.app' },
     },
     quarry: {
       headline: 'A lead score that shows its working.',
@@ -479,9 +496,62 @@ export const content = {
         'Reuse, from a real run: previewing “cafes in Taman Molek, Johor Bahru” found 76 businesses already known, reused 27, and planned 6 Maps loads.',
         'Built with Muhammad Rehan Rasool. Invite-only alpha, live since November 2026; the repo is private.',
       ],
-      site: 'https://quarrystudio.us',
-      siteLabel: 'Visit Quarry',
-      private: 'invite-only alpha, repo is private',
+      visit: { label: 'Visit Quarry', href: 'https://quarrystudio.us' },
+    },
+    jhunt: {
+      headline: 'It finds the jobs. You do the applying.',
+      // GitHub description, ShayanHussainSB/jhunt
+      sentence:
+        'That is jhunt’s own site, live in your tab. The dashboard itself runs on your machine with the AI agent you already have: Claude Code, Codex or Gemini CLI. No account, no API key, no auto-apply.',
+      // real line from tools/score_jobs.js
+      code: 'fit = Math.max(1, Math.min(need.length < 3 ? 7 : 9, fit)) // a script never gives 10, and few clear requirements cap it at 7',
+      frameTitle: 'jhunt’s website',
+      details: [
+        'Free job fetch from 9 public job boards and the boards of companies you watch. Scams, agencies and jobs that exclude your country are dropped. No AI, no quota.',
+        'A rule scorer reads each posting and checks every requirement against your profile. An AI score reads it in full and names the gaps.',
+        'Tailored resumes start from your master and list every change with its reason. You apply yourself, on the company’s own site.',
+      ],
+      visit: { label: 'Visit jhunt', href: 'https://shayanhussainsb.github.io/jhunt/' },
+      repo: 'https://github.com/ShayanHussainSB/jhunt',
+      repoLabel: 'Source on GitHub',
+    },
+    vigil: {
+      headline: 'Keep a Mars base alive. In this tab.',
+      sentence: 'That is the real game, running from its own site. Chapter 1 of 6 is playable; the rest is building.',
+      // real line from engine/constants.ts
+      code: 'export const LEAK_FRACTION_PER_SOL = { value: 0.12, unit: "/sol", kind: "game" } as const satisfies Constant;',
+      frameTitle: 'Mission Vigil, the game',
+      details: [
+        'Built with team JointOps for the NASA Space Apps Challenge 2026.',
+        'Each constant is either a real figure with its source or marked as a game rule, like the leak above.',
+        'The simulation engine is tested with node:test and runs in the browser, with no install and no account.',
+      ],
+      visit: { label: 'Play Mission Vigil', href: 'https://mission-vigil.vercel.app' },
+      repo: 'https://github.com/JointOps/mission-vigil',
+      repoLabel: 'Source on GitHub',
+    },
+    sathi: {
+      headline: 'Nearby is a rule, not a guess.',
+      sentence: 'Sathi asks Postgres which verified workers can reach a request, using each worker’s own radius, not one fixed distance for everyone.',
+      // real line from apps/api/src/requests/matching.ts
+      code: 'sql`ST_DWithin(${workerProfiles.baseLocationCoarse}, ${location}, ${workerProfiles.radiusM})`',
+      details: [
+        'NestJS REST API with OpenAPI, rate limiting and socket.io real-time updates.',
+        'Postgres and PostGIS geo-matching of nearby workers.',
+        'The backend’s first phase is complete; it hasn’t launched. The repo is private.',
+      ],
+    },
+    kinged: {
+      headline: 'One rule book. Two runtimes.',
+      sentence:
+        'The Rust engine runs inside the Elixir server as a NIF and in your browser as WebAssembly, and a parity harness checks that both give the same moves.',
+      // real line from crates/engine/src/variant.rs: every variant implements it
+      code: 'fn legal_moves(&self, position: &Position) -> MoveList;',
+      details: [
+        'Turkish Dama first; American/English Checkers and International Draughts once the engine and game loop are proven.',
+        'Elixir/Phoenix server with a real-time WebSocket channel per game; React client with an SVG board.',
+        'Perft and property tests on the engine. In development; the repo is private.',
+      ],
     },
     record: {
       title: 'Why me',

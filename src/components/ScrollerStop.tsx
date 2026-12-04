@@ -40,6 +40,7 @@ export function ScrollerStop() {
       headline={c.headline}
       sentence={c.sentence}
       code={c.code}
+      visit={c.visit}
       details={
         <>
           <ul>
@@ -48,7 +49,7 @@ export function ScrollerStop() {
             ))}
           </ul>
           <p className="stop__install">
-            <a href={c.site}>{c.siteLabel}</a> · <a href={c.repo}>{c.repoLabel}</a>
+            <a href={c.repo}>{c.repoLabel}</a>
           </p>
         </>
       }

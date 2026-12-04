@@ -74,17 +74,13 @@ export function UsherStop() {
       headline={u.headline}
       sentence={u.sentence}
       code={u.code}
+      visit={u.visit}
       details={
-        <>
-          <ul>
-            {u.details.map((l) => (
-              <li key={l}>{l}</li>
-            ))}
-          </ul>
-          <p className="stop__install">
-            <a href={u.site}>{u.siteLabel}</a> · {u.private}
-          </p>
-        </>
+        <ul>
+          {u.details.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
       }
       panel={
         <div className="sheet us">

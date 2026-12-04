@@ -419,4 +419,165 @@ const quarry: Scene = (g, w, h, t, ink) => {
   g.globalAlpha = 1
 }
 
-export const SCENES = { hitlimit, bunway, state, kaput, scroller, usher, quarry }
+/** jhunt: postings stream in and pass a scoring gate; weak fits drop away, strong ones are kept and filled in. */
+const jhunt: Scene = (g, w, h, t, ink) => {
+  const GAP = 0.55,
+    SPEED = 70
+  const gate = w * 0.45,
+    y = h / 2
+  g.lineWidth = 1.5
+  g.strokeStyle = ink.paper
+  g.globalAlpha = 0.7
+  line(g, gate, 6, gate, h - 6)
+  let last = 0
+  for (let k = Math.max(0, Math.floor((t - (w + 40) / SPEED) / GAP)); k <= Math.floor(t / GAP); k++) {
+    const x = -14 + (t - k * GAP) * SPEED
+    const fit = 1 + Math.floor(rand(k) * 9) // 1 to 9: a script never gives 10
+    const row = y - 6 + (rand(k + 40) - 0.5) * (h - 30)
+    if (x > gate) last = fit
+    const past = Math.max(0, x - gate)
+    const drop = fit < 5 ? past * 0.6 : 0
+    g.globalAlpha = fit < 5 ? clamp(1 - past / 70) : 1
+    if (g.globalAlpha <= 0) continue
+    g.fillStyle = ink.accent
+    g.strokeStyle = ink.paper
+    g.lineWidth = 1.2
+    if (x > gate && fit >= 7) g.fillRect(x, row + drop, 16, 11)
+    else g.strokeRect(x + 0.5, row + drop + 0.5, 15, 10)
+  }
+  g.globalAlpha = 0.9
+  g.fillStyle = ink.paper
+  if (last) label(g, ink, `fit ${last}/10`, gate - 8, h - 8, 'right')
+  g.globalAlpha = 1
+}
+
+/** Mission Vigil: sols pass over a Mars base; a leak drains the air, and the crew tops it back up. */
+const vigil: Scene = (g, w, h, t, ink) => {
+  const SOL = 4,
+    sol = Math.floor(t / SOL) % 5,
+    u = (t % SOL) / SOL
+  const ground = h - 14
+  g.strokeStyle = ink.paper
+  g.lineWidth = 1.2
+  g.globalAlpha = 0.7
+  line(g, 0, ground, w, ground)
+  // the sun crosses once a sol
+  g.globalAlpha = Math.sin(u * Math.PI) * 0.9
+  g.fillStyle = ink.accent
+  dot(g, w * 0.1 + u * w * 0.8, ground - Math.sin(u * Math.PI) * (h - 26), 4)
+  // the base: a dome and a hatch
+  const bx = w * 0.5
+  g.globalAlpha = 1
+  g.lineWidth = 1.5
+  g.beginPath()
+  g.arc(bx, ground, 14, Math.PI, 0)
+  g.stroke()
+  g.strokeRect(bx + 14, ground - 7, 12, 7)
+  // air: a sawtooth leak, topped up twice a sol
+  const air = 0.45 + 0.5 * (1 - ((u * 2) % 1) * 0.6)
+  g.globalAlpha = 0.9
+  g.fillStyle = ink.accent
+  g.fillRect(w - 70, 10, 50 * air, 6)
+  g.strokeRect(w - 70.5, 9.5, 51, 7)
+  g.fillStyle = ink.paper
+  label(g, ink, 'air', w - 76, 17, 'right')
+  label(g, ink, `sol ${sol + 1}/5`, 10, 17)
+  g.globalAlpha = 1
+}
+
+/** Sathi: a request drops onto the city; only workers whose own radius reaches it light up and connect. */
+const sathi: Scene = (g, w, h, t, ink) => {
+  const CYCLE = 3.6,
+    c = Math.floor(t / CYCLE),
+    u = (t % CYCLE) / CYCLE
+  const rx = 30 + rand(c * 7 + 1) * (w - 60),
+    ry = 12 + rand(c * 7 + 2) * (h - 24)
+  let near = 0
+  for (let i = 0; i < Math.max(14, Math.round((w * h) / 1400)); i++) {
+    const x = 10 + rand(i + 300) * (w - 20),
+      y = 8 + rand(i + 700) * (h - 16)
+    const r = 26 + rand(i + 1100) * 44
+    const reach = Math.hypot(x - rx, y - ry) <= r
+    const lit = reach && u > 0.25
+    if (lit) {
+      near++
+      g.globalAlpha = 0.25
+      g.strokeStyle = ink.accent
+      g.lineWidth = 1
+      g.beginPath()
+      g.arc(x, y, r, 0, Math.PI * 2)
+      g.stroke()
+      g.globalAlpha = 0.8
+      g.strokeStyle = ink.paper
+      line(g, x, y, x + (rx - x) * smooth((u - 0.25) * 3), y + (ry - y) * smooth((u - 0.25) * 3))
+    }
+    g.globalAlpha = lit ? 1 : 0.35
+    g.fillStyle = lit ? ink.accent : ink.paper
+    dot(g, x, y, lit ? 3 : 2)
+  }
+  g.globalAlpha = 1
+  g.strokeStyle = ink.paper
+  g.lineWidth = 1.5
+  g.beginPath()
+  g.arc(rx, ry, 3 + (1 - smooth(u * 4)) * 10, 0, Math.PI * 2)
+  g.stroke()
+  g.fillStyle = ink.paper
+  if (u > 0.25) label(g, ink, `${near} nearby`, w - 10, h - 8, 'right')
+}
+
+/** Kinged: a Turkish Dama man moves straight along the row, jumps every piece in its way, and is crowned at the end. */
+const kinged: Scene = (g, w, h, t, ink) => {
+  const cell = Math.min(h - 16, 34),
+    n = Math.max(5, Math.floor((w - 20) / cell)),
+    x0 = (w - n * cell) / 2,
+    y0 = (h - cell) / 2
+  // path: step, jump, step, jump... over men on columns 2, 5, 8...
+  const stops = [0]
+  while (stops[stops.length - 1] < n - 1) {
+    const at = stops[stops.length - 1]
+    stops.push(at % 3 === 1 && at + 2 <= n - 1 ? at + 2 : at + 1)
+  }
+  const MOVE = 0.6,
+    HOLD = 1.6,
+    cycle = stops.length * MOVE + HOLD,
+    u = t % cycle
+  const k = Math.min(stops.length - 1, Math.floor(u / MOVE)),
+    f = smooth((u - k * MOVE) / MOVE)
+  const from = stops[k],
+    to = stops[Math.min(stops.length - 1, k + 1)]
+  const pos = k >= stops.length - 1 ? from : from + (to - from) * f
+  g.lineWidth = 1
+  for (let i = 0; i < n; i++) {
+    g.globalAlpha = i % 2 ? 0.14 : 0.06
+    g.fillStyle = ink.paper
+    g.fillRect(x0 + i * cell, y0, cell, cell)
+  }
+  const cx = (i: number) => x0 + i * cell + cell / 2,
+    cy = y0 + cell / 2,
+    r = cell * 0.32
+  // opponents still on the board: those the man has not jumped yet
+  for (let i = 2; i < n - 1; i += 3) {
+    if (pos > i) continue
+    g.globalAlpha = 0.9
+    g.strokeStyle = ink.paper
+    g.lineWidth = 1.5
+    g.beginPath()
+    g.arc(cx(i), cy, r, 0, Math.PI * 2)
+    g.stroke()
+  }
+  const jump = to - from === 2 && k < stops.length - 1 ? Math.sin(f * Math.PI) * cell * 0.45 : 0
+  g.globalAlpha = 1
+  g.fillStyle = ink.accent
+  dot(g, x0 + pos * cell + cell / 2, cy - jump, r)
+  if (pos >= n - 1) {
+    g.strokeStyle = ink.paper
+    g.lineWidth = 1.5
+    g.beginPath()
+    g.arc(cx(n - 1), cy, r * 0.55, 0, Math.PI * 2)
+    g.stroke()
+    g.fillStyle = ink.paper
+    label(g, ink, 'kinged', cx(n - 1), y0 - 3, 'center')
+  }
+}
+
+export const SCENES = { hitlimit, bunway, state, kaput, scroller, usher, quarry, jhunt, vigil, sathi, kinged }
