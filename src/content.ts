@@ -83,14 +83,14 @@ export const content = {
     usher: {
       name: 'Usher',
       kind: 'Cinema SaaS',
-      note: 'In progress · private',
+      note: 'Phase 1 live · private repo',
       vision:
         'A cinema’s counters, gates and food stalls all have to agree with each other. Usher is one system for the lot, built so the database itself refuses to sell a seat twice.',
     },
     quarry: {
       name: 'Quarry',
       kind: 'Lead intelligence',
-      note: 'In progress · private',
+      note: 'Invite-only alpha · private repo',
       vision:
         'A list of businesses is not a list of leads. Quarry works out what each one is missing and what to sell them, and shows the evidence behind every point of the score.',
     },
@@ -125,10 +125,21 @@ export const content = {
     placeholder: 'type a command',
     tryLabel: 'try',
   },
-  /** Private repos, still being built: their sheets model the rules (they don't run the code), no links. */
+  /** Live early, private repos, still building: their sheets model the rules (they don't run the code). */
   upcoming: {
-    title: 'Coming next',
-    note: 'Private and still being built. These two sheets model their rules; they don’t run the private code.',
+    title: 'Live early, still building',
+    note: 'Both are live; their repos are private. These two sheets model their rules; they don’t run the private code.',
+  },
+  /** Rows under the main page's list: no demo sheet. `href` is the live site, else the public repo; private and unlaunched ones have none. */
+  more: {
+    command: 'ls -l ~/more',
+    items: [
+      { name: 'jhunt', kind: 'Job search dashboard', note: 'Open source · runs on your own machine', href: 'https://shayanhussainsb.github.io/jhunt/' },
+      { name: 'Mission Vigil', kind: 'NASA Space Apps 2026 game', note: 'Chapter 1 of 6 playable · building', href: 'https://mission-vigil.vercel.app' },
+      { name: 'Sathi', kind: 'Marketplace backend', note: 'Building · private' },
+      { name: 'Kinged', kind: 'Checkers platform', note: 'Building · private' },
+      { name: 'homesight', kind: 'Home network manager', note: 'Building · private' },
+    ] as { name: string; kind: string; note: string; href?: string }[],
   },
   person: {
     name: 'Shayan M Hussain',
@@ -241,6 +252,8 @@ export const content = {
         'Tiered limits and auto-ban for repeat offenders. About 3.3K downloads a month.',
       ],
       install: 'bun add @joint-ops/hitlimit',
+      site: 'https://hitlimit.jointops.dev',
+      siteLabel: 'Website',
       repo: 'https://github.com/JointOps/hitlimit-monorepo',
       repoLabel: 'Source on GitHub',
     },
@@ -263,6 +276,8 @@ export const content = {
         'logger() and session() aren’t here: they write files and sign cookies with Bun and node:crypto, so in a browser they would have to be faked. These four run as published.',
       ],
       install: 'bun add bunway',
+      site: 'https://bunway.jointops.dev',
+      siteLabel: 'Website',
       repo: 'https://github.com/JointOps/bunway',
       repoLabel: 'Source on GitHub',
     },
@@ -329,6 +344,8 @@ export const content = {
         'Zero config. Auto-detects Express, Fastify, Prisma, Redis, BullMQ, Mongoose and Knex. /health and /healthz endpoints.',
       ],
       install: 'npm install @joint-ops/kaput',
+      site: 'https://kaput-website.vercel.app',
+      siteLabel: 'Website',
       repo: 'https://github.com/JointOps/kaput',
       repoLabel: 'Source on GitHub',
     },
@@ -397,8 +414,11 @@ export const content = {
       details: [
         'A model of the rules, not Usher’s code. In Usher, Postgres itself refuses the second sale (a partial unique index) and marks a QR used in a single update. Here a Map stands in for the table.',
         'Money is integer paisa end to end. The prices here are examples; the rupee format is Usher’s own formatPaisa.',
-        'Phase 1 (foundation: login, cinemas, staff roles, audit log, CI) is done and deployed. Sales, gate and food come next. The repo is private.',
+        'Phase 1 (foundation: login, cinemas, staff roles, audit log, CI) is done and deployed. Sales, gate and food are building. The repo is private.',
       ],
+      site: 'https://usher-five.vercel.app',
+      siteLabel: 'Open Usher',
+      private: 'repo is private',
     },
     quarry: {
       headline: 'A lead score that shows its working.',
@@ -457,8 +477,11 @@ export const content = {
         'The formula and weights are Quarry’s own (scoring.py, audit 1.9.0, and config/services.toml), ported to run in your tab. With Kopi Corner’s facts from the doc, the port gives the doc’s answer: 95, Hot.',
         'All code, no AI. Every flag quotes the fact behind it, and the same facts always give the same score.',
         'Reuse, from a real run: previewing “cafes in Taman Molek, Johor Bahru” found 76 businesses already known, reused 27, and planned 6 Maps loads.',
-        'Built with Muhammad Rehan Rasool. In progress; the repo is private.',
+        'Built with Muhammad Rehan Rasool. Invite-only alpha, live since November 2026; the repo is private.',
       ],
+      site: 'https://quarrystudio.us',
+      siteLabel: 'Visit Quarry',
+      private: 'invite-only alpha, repo is private',
     },
     record: {
       title: 'Why me',

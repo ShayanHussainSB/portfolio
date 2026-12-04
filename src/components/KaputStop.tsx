@@ -110,7 +110,7 @@ export function KaputStop() {
             ))}
           </ul>
           <p className="stop__install">
-            <code>{k.install}</code> · <a href={k.repo}>{k.repoLabel}</a>
+            <code>{k.install}</code> · <a href={k.site}>{k.siteLabel}</a> · <a href={k.repo}>{k.repoLabel}</a>
           </p>
         </>
       }

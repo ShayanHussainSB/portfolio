@@ -69,11 +69,16 @@ export function QuarryStop() {
       sentence={q.sentence}
       code={q.code}
       details={
-        <ul>
-          {q.details.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ul>
+        <>
+          <ul>
+            {q.details.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+          <p className="stop__install">
+            <a href={q.site}>{q.siteLabel}</a> · {q.private}
+          </p>
+        </>
       }
       panel={
         <div className="sheet qy">

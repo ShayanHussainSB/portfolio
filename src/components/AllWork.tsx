@@ -44,6 +44,22 @@ export function Index() {
           </li>
         ))}
       </ul>
+      <p className="index__cmd index__cmd--more mono">
+        <span aria-hidden="true">$ </span>
+        {content.more.command}
+      </p>
+      <ul>
+        {content.more.items.map((p) => {
+          const row = (
+            <>
+              <b>{p.name}</b>
+              <span>{p.kind}</span>
+              <span>{p.note}</span>
+            </>
+          )
+          return <li key={p.name}>{p.href ? <a href={p.href}>{row}</a> : <div>{row}</div>}</li>
+        })}
+      </ul>
       <p className="index__sum">{a.summary(ids.length, content.featured.length)}</p>
       <a className="index__all" href="#all">
         <b>{a.seeAll}</b>

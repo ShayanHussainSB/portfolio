@@ -67,7 +67,7 @@ export function HitlimitStop() {
             ))}
           </ul>
           <p className="stop__install">
-            <code>{h.install}</code> · <a href={h.repo}>{h.repoLabel}</a>
+            <code>{h.install}</code> · <a href={h.site}>{h.siteLabel}</a> · <a href={h.repo}>{h.repoLabel}</a>
           </p>
         </>
       }
