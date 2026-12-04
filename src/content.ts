@@ -83,7 +83,7 @@ export const content = {
     usher: {
       name: 'Usher',
       kind: 'Cinema SaaS',
-      note: 'Phase 1 live · private repo',
+      note: 'Coming soon · private repo',
       vision:
         'A cinema’s counters, gates and food stalls all have to agree with each other. Usher is one system for the lot, built so the database itself refuses to sell a seat twice.',
     },
@@ -153,10 +153,10 @@ export const content = {
     placeholder: 'type a command',
     tryLabel: 'try',
   },
-  /** Live early, private repos, still building: their sheets model the rules (they don't run the code). Shown above Usher. */
+  /** Coming soon or early access, private repos: their sheets model the rules (they don't run the code). Shown above Usher. */
   upcoming: {
-    title: 'Live early, still building',
-    note: 'Both are live; their repos are private. These two sheets model their rules; they don’t run the private code.',
+    title: 'Coming soon and early access',
+    note: 'Usher is coming soon; Quarry is in invite-only alpha. Both repos are private. These two sheets model their rules; they don’t run the private code.',
   },
   /** Private and unlaunched: no links, and a drawing instead of a demo. Shown above Sathi. */
   building: {
@@ -433,9 +433,8 @@ export const content = {
       details: [
         'A model of the rules, not Usher’s code. In Usher, Postgres itself refuses the second sale (a partial unique index) and marks a QR used in a single update. Here a Map stands in for the table.',
         'Money is integer paisa end to end. The prices here are examples; the rupee format is Usher’s own formatPaisa.',
-        'Phase 1 (foundation: login, cinemas, staff roles, audit log, CI) is done and deployed. Sales, gate and food are building. The repo is private.',
+        'Coming soon. Phase 1 (foundation: login, cinemas, staff roles, audit log, CI) is done; sales, gate and food are building. The repo is private.',
       ],
-      visit: { label: 'Open Usher', href: 'https://usher-five.vercel.app' },
     },
     quarry: {
       headline: 'A lead score that shows its working.',

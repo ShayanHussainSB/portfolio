@@ -74,7 +74,6 @@ export function UsherStop() {
       headline={u.headline}
       sentence={u.sentence}
       code={u.code}
-      visit={u.visit}
       details={
         <ul>
           {u.details.map((l) => (
