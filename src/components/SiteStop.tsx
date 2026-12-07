@@ -25,10 +25,18 @@ export function SiteStop({ id }: { id: 'jhunt' | 'vigil' }) {
         </>
       }
       panel={
-        <figure className="sheet drawn">
-          <Strip id={id} film />
-          <figcaption className="mono">{c.drawing}</figcaption>
-        </figure>
+        <>
+          <figure className="sheet drawn">
+            <Strip id={id} film />
+            <figcaption className="mono">{c.drawing}</figcaption>
+          </figure>
+          {'trailer' in c && (
+            <figure className="sheet drawn trailer">
+              <video src={c.trailer.src} poster={c.trailer.poster} controls preload="none" playsInline />
+              <figcaption className="mono">{c.trailer.caption}</figcaption>
+            </figure>
+          )}
+        </>
       }
     />
   )

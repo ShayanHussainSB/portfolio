@@ -509,6 +509,11 @@ export const content = {
         'A rule scorer reads each posting and checks every requirement against your profile. An AI score reads it in full and names the gaps.',
         'Tailored resumes start from your master and list every change with its reason. You apply yourself, on the company’s own site.',
       ],
+      trailer: {
+        src: '/jhunt/trailer.mp4',
+        poster: '/jhunt/trailer-poster.jpg',
+        caption: 'The 76-second trailer. Sound plays only when you press play.',
+      },
       visit: { label: 'Visit jhunt', href: 'https://shayanhussainsb.github.io/jhunt/' },
       repo: 'https://github.com/ShayanHussainSB/jhunt',
       repoLabel: 'Source on GitHub',
